@@ -1,0 +1,23 @@
+﻿@model List<Book>
+
+<h1>Каталог книг</h1>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Жанр</th>
+        <th>Цена</th>
+        <th>Детали</th>
+    </tr>
+    @foreach (var book in Model)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.Genre</td>
+            <td>@book.Price</td>
+            <td><a href="/Books/Details/@book.Id">Подробнее</a></td>
+        </tr>
+    }
+</table>

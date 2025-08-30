@@ -1,0 +1,22 @@
+﻿@model IEnumerable<BookStore.Models.Comment>
+
+<div class="mt-4">
+    <h5>Comments (@Model.Count())</h5>
+    @if (!Model.Any())
+    {
+        <p class="text-muted">No comments yet.</p>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var c in Model)
+            {
+                <li class="list-group-item">
+                    <strong>@c.UserName</strong>
+                    <span class="text-muted"> · @c.CreatedAt.ToLocalTime().ToString("g")</span>
+                    <div>@c.Text</div>
+                </li>
+            }
+        </ul>
+    }
+</div>

@@ -1,0 +1,22 @@
+﻿@model Book
+
+<h1>@Model.Title</h1>
+<p><b>Автор:</b> @Model.Author</p>
+<p><b>Жанр:</b> @Model.Genre</p>
+<p><b>Цена:</b> @Model.Price</p>
+
+<h2>Комментарии</h2>
+@foreach (var comment in Model.Comments)
+{
+    <p><b>@comment.UserName</b> (@comment.CreatedAt): @comment.Content</p>
+}
+
+<h3>Добавить комментарий</h3>
+<form method="post" asp-action="AddComment">
+    <input type="hidden" name="bookId" value="@Model.Id" />
+    <input type="text" name="userName" placeholder="Ваше имя" required />
+    <br />
+    <textarea name="content" placeholder="Комментарий" required></textarea>
+    <br />
+    <button type="submit">Отправить</button>
+</form>
